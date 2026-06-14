@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="/var/www/git.xaybandongtien.vn"
+REPOSITORY_DIR="/home/git.xaybandongtien.vn/repository"
+WEB_DIR="/home/git.xaybandongtien.vn/public_html"
 
-cd "$PROJECT_DIR"
+cd "$REPOSITORY_DIR"
 git pull --ff-only origin main
-chown -R www-data:www-data "$PROJECT_DIR/public"
+
+mkdir -p "$WEB_DIR"
+rsync -a --delete \
+  --exclude=".well-known/" \
+  "$REPOSITORY_DIR/public/" \
+  "$WEB_DIR/"
 
 echo "Deployment completed: https://git.xaybandongtien.vn"
-

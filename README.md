@@ -29,7 +29,7 @@ git push origin main
 4. Tren VPS:
 
 ```bash
-sudo /var/www/git.xaybandongtien.vn/deploy/deploy.sh
+bash /home/git.xaybandongtien.vn/repository/deploy/deploy.sh
 ```
 
 Nginx se tu hien danh sach tat ca file tai:
@@ -38,23 +38,33 @@ Nginx se tu hien danh sach tat ca file tai:
 https://git.xaybandongtien.vn/files/
 ```
 
-## Cai dat VPS Ubuntu
+## Cau truc tren VPS
 
 ```bash
-sudo apt update
-sudo apt install -y git nginx certbot python3-certbot-nginx
-sudo git clone git@github.com:YOUR_ACCOUNT/git.xaybandongtien.vn.git /var/www/git.xaybandongtien.vn
-sudo cp /var/www/git.xaybandongtien.vn/deploy/nginx.conf /etc/nginx/sites-available/git.xaybandongtien.vn
-sudo ln -s /etc/nginx/sites-available/git.xaybandongtien.vn /etc/nginx/sites-enabled/git.xaybandongtien.vn
-sudo nginx -t
-sudo systemctl reload nginx
-sudo certbot --nginx -d git.xaybandongtien.vn
+/home/git.xaybandongtien.vn/
+  repository/   Ban clone Git, khong public ra web
+  public_html/  Chi chua noi dung duoc dong bo tu repository/public/
 ```
 
-Sua `YOUR_ACCOUNT` thanh tai khoan GitHub cua ban truoc khi clone.
+Khong clone repository truc tiep vao `public_html`, vi nhu vay se public ca
+`README.md`, thu muc `deploy/` va co the lam sai duong dan cua website.
+
+## Cai dat tren VPS CentOS 7
+
+```bash
+yum install -y git rsync
+cd /home/git.xaybandongtien.vn
+git clone https://github.com/nguyenchinh1802/git.xaybandongtien.vn.git repository
+bash repository/deploy/deploy.sh
+```
+
+Sau moi lan push tu may tinh, chay lai:
+
+```bash
+bash /home/git.xaybandongtien.vn/repository/deploy/deploy.sh
+```
 
 ## Bao mat
 
 Chi dat file duoc phep cong khai vao `public/files/`. Khong upload API key, file
 `.env`, database, private key, ma nguon rieng tu hoac du lieu nguoi dung.
-
