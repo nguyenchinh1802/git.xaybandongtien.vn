@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hồ sơ giới thiệu thửa đất khu vực Thạnh Lộc, Quận 12, TP.HCM">
+  <title>TL15C Thạnh Lộc | Hồ sơ dự án</title>
+  <style>
+    :root {
+      --primary: #0f3661;
+      --primary-light: #1e4e7f;
+      --accent: #b88e3e;
+      --accent-soft: #f3ead8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #0f766e;
+      --shadow: 0 18px 45px rgba(15, 54, 97, 0.12);
+      --transition: all 0.25s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      color: var(--text);
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+    body.locked { overflow: hidden; }
+    a { color: var(--primary); }
+    button, input { font: inherit; }
+
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        linear-gradient(rgba(8, 35, 63, 0.86), rgba(8, 35, 63, 0.94)),
+        url("./media/hero-property.svg") center/cover;
+    }
+    .login-gate.hidden { display: none; }
+    .login-card {
+      width: min(440px, 100%);
+      padding: 34px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .login-card h1 {
+      margin: 8px 0;
+      color: var(--primary);
+      font-size: 30px;
+    }
+    .login-card p { color: var(--muted); }
+    .field { margin-top: 18px; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--primary); }
+    .login-error {
+      min-height: 24px;
+      margin-top: 10px;
+      color: #be123c;
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .btn {
+      display: inline-flex;
+      min-height: 44px;
+      padding: 0 18px;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--primary-light); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); }
+    .btn-outline { color: var(--primary); background: transparent; }
+    .btn-block { width: 100%; margin-top: 16px; }
+
+    .hero {
+      min-height: 560px;
+      display: flex;
+      align-items: end;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(8, 35, 63, 0.94), rgba(8, 35, 63, 0.38)),
+        url("./media/hero-property.svg") center/cover;
+    }
+    .hero-inner {
+      width: min(1140px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 96px 0 76px;
+    }
+    .hero h1 {
+      max-width: 760px;
+      margin: 12px 0 16px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.06;
+    }
+    .hero p:not(.eyebrow) {
+      max-width: 700px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 18px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+
+    .stats-wrap {
+      width: min(1140px, calc(100% - 32px));
+      margin: -36px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat { padding: 22px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; color: var(--primary); font-size: 20px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin-top: 36px;
+      padding: 10px 0;
+      background: rgba(248, 250, 252, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .tabs {
+      width: min(1140px, calc(100% - 32px));
+      margin: auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab {
+      flex: 0 0 auto;
+      padding: 11px 16px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { color: #fff; background: var(--primary); }
+
+    main {
+      width: min(1140px, calc(100% - 32px));
+      margin: 42px auto 80px;
+    }
+    .panel { display: none; animation: show 0.3s ease; }
+    .panel.active { display: block; }
+    @keyframes show {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-heading { margin-bottom: 24px; }
+    .section-heading h2 {
+      margin: 5px 0 8px;
+      color: var(--primary);
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.15;
+    }
+    .section-heading p { max-width: 760px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      padding: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(15, 54, 97, 0.06);
+    }
+    .card h3 { margin-bottom: 10px; color: var(--primary); }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 20px; }
+    .card li + li { margin-top: 8px; }
+    .highlight-card { color: #fff; background: var(--primary); }
+    .highlight-card h3, .highlight-card p, .highlight-card li { color: #fff; }
+    .quote {
+      margin-top: 22px;
+      padding: 18px 20px;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .property-table { overflow: hidden; padding: 0; }
+    .property-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .property-row:last-child { border-bottom: 0; }
+    .property-row dt, .property-row dd { padding: 15px 18px; }
+    .property-row dt { color: var(--primary); background: #f3f6fa; font-weight: 700; }
+    .property-row dd { color: var(--muted); }
+    .pending {
+      display: inline-block;
+      padding: 3px 9px;
+      color: #9a6700;
+      background: #fff7d6;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .document-grid, .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .document, .gallery-item {
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: var(--muted);
+      background: linear-gradient(145deg, #edf2f7, #fff);
+      border: 1px dashed #b8c4d2;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .document strong, .gallery-item strong { display: block; color: var(--primary); }
+
+    .map-frame, .video-frame {
+      width: 100%;
+      min-height: 520px;
+      border: 0;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      background: #dbe4ee;
+    }
+    .video-placeholder {
+      min-height: 480px;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      color: #fff;
+      background:
+        linear-gradient(rgba(8, 35, 63, 0.78), rgba(8, 35, 63, 0.9)),
+        url("./media/hero-property.svg") center/cover;
+      border-radius: 20px;
+      text-align: center;
+    }
+    .amenity-icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--primary);
+      border-radius: 14px;
+      font-weight: 800;
+    }
+    .notice {
+      margin-top: 22px;
+      padding: 16px 18px;
+      color: #7c5a16;
+      background: #fff8e8;
+      border: 1px solid #f3dfad;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+    footer {
+      padding: 34px 16px;
+      color: rgba(255, 255, 255, 0.72);
+      background: var(--primary);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .document-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero { min-height: 620px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: 0; }
+      .property-row { grid-template-columns: 1fr; }
+      .property-row dt { padding-bottom: 4px; }
+      .property-row dd { padding-top: 4px; }
+      .document-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .map-frame, .video-placeholder { min-height: 380px; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <section class="login-gate" id="loginGate">
+    <form class="login-card" id="loginForm">
+      <p class="eyebrow">Hồ sơ dành cho nhà đầu tư</p>
+      <h1>TL15C Thạnh Lộc</h1>
+      <p>Vui lòng đăng nhập để xem thông tin dự án, tài liệu và vị trí.</p>
+      <div class="field">
+        <label for="username">Tên đăng nhập</label>
+        <input id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="login-error" id="loginError" aria-live="polite"></div>
+      <button class="btn btn-block" type="submit">Mở hồ sơ dự án</button>
+    </form>
+  </section>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Hồ sơ bất động sản riêng tư</p>
+      <h1>Đất nền Thạnh Lộc, Quận 12</h1>
+      <p>
+        Hồ sơ tổng hợp dành cho nhà đầu tư quan tâm bất động sản khu vực Thạnh
+        Lộc, tập trung vào pháp lý, khả năng kết nối và tiềm năng khai thác thực tế.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-accent" onclick="switchTab('location')">Xem vị trí</button>
+        <button class="btn btn-outline" onclick="switchTab('legal')">Kiểm tra pháp lý</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-wrap">
+    <div class="stats">
+      <div class="stat"><strong>Thạnh Lộc</strong><span>Khu vực tài sản</span></div>
+      <div class="stat"><strong>Quận 12</strong><span>TP. Hồ Chí Minh</span></div>
+      <div class="stat"><strong>Đất nền</strong><span>Loại hình giới thiệu</span></div>
+      <div class="stat"><strong>Chờ xác nhận</strong><span>Giá và thông số pháp lý</span></div>
+    </div>
+  </section>
+
+  <nav class="nav-shell">
+    <div class="tabs">
+      <button class="tab active" data-tab="overview" onclick="switchTab('overview')">Thông tin chung</button>
+      <button class="tab" data-tab="property" onclick="switchTab('property')">Thông tin thửa đất</button>
+      <button class="tab" data-tab="location" onclick="switchTab('location')">Vị trí</button>
+      <button class="tab" data-tab="video" onclick="switchTab('video')">Video thực tế</button>
+      <button class="tab" data-tab="amenities" onclick="switchTab('amenities')">Tiện ích xung quanh</button>
+      <button class="tab" data-tab="legal" onclick="switchTab('legal')">Pháp lý & tài liệu</button>
+      <button class="tab" data-tab="investment" onclick="switchTab('investment')">Phân tích đầu tư</button>
+      <button class="tab" data-tab="gallery" onclick="switchTab('gallery')">Thư viện ảnh</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-overview">
+      <div class="section-heading">
+        <p class="eyebrow">Tổng quan</p>
+        <h2>Lợi thế của bất động sản khu Thạnh Lộc</h2>
+        <p>Nội dung dưới đây là góc nhìn tổng quan khu vực; cần đối chiếu thực địa và hồ sơ pháp lý của chính thửa đất trước giao dịch.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Kết nối khu vực</h3>
+          <p>
+            Thạnh Lộc nằm tại cửa ngõ phía Bắc TP.HCM, thuận tiện kết nối các khu
+            dân cư Quận 12, Gò Vấp và khu vực lân cận. Đây là lợi thế đáng chú ý
+            với nhu cầu ở thực và khai thác dài hạn.
+          </p>
+          <div class="quote">
+            Giá trị cốt lõi cần kiểm tra: khả năng tiếp cận thực tế, lộ giới,
+            hiện trạng hạ tầng và quy hoạch tại thời điểm giao dịch.
+          </div>
+        </article>
+        <article class="card highlight-card">
+          <h3>Điểm cần khảo sát</h3>
+          <ul>
+            <li>Đường vào và khả năng tiếp cận ô tô.</li>
+            <li>Tình trạng dân cư, điện, nước và thoát nước.</li>
+            <li>Khoảng cách thực tế đến trường học, chợ và trục giao thông.</li>
+            <li>Khả năng xây dựng theo quy hoạch hiện hành.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="grid-3" style="margin-top: 24px;">
+        <article class="card"><h3>Nhu cầu ở thực</h3><p>Phù hợp đánh giá cho mục tiêu xây nhà ở hoặc tích lũy tài sản dài hạn.</p></article>
+        <article class="card"><h3>Giá trị khai thác</h3><p>Cần lập phương án xây dựng, cho thuê hoặc chuyển nhượng dựa trên thông số chính xác.</p></article>
+        <article class="card"><h3>Quản trị rủi ro</h3><p>Ưu tiên kiểm tra quy hoạch, quyền sử dụng đất, tranh chấp và nghĩa vụ tài chính.</p></article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-property">
+      <div class="section-heading">
+        <p class="eyebrow">Thông số tài sản</p>
+        <h2>Thông tin thường thể hiện trên giấy chứng nhận</h2>
+        <p>Các trường đang chờ hồ sơ thật. Không sử dụng dữ liệu mẫu dưới đây để đặt cọc hoặc ra quyết định giao dịch.</p>
+      </div>
+      <dl class="card property-table">
+        <div class="property-row"><dt>Số thửa</dt><dd><span class="pending">Chờ bổ sung từ sổ</span></dd></div>
+        <div class="property-row"><dt>Số tờ bản đồ</dt><dd><span class="pending">Chờ bổ sung từ sổ</span></dd></div>
+        <div class="property-row"><dt>Địa chỉ thửa đất</dt><dd>Phường Thạnh Lộc, Quận 12, TP.HCM - cần ghi địa chỉ đầy đủ.</dd></div>
+        <div class="property-row"><dt>Diện tích</dt><dd><span class="pending">Chờ xác nhận</span></dd></div>
+        <div class="property-row"><dt>Hình thức sử dụng</dt><dd>Riêng/chung - chờ xác nhận từ giấy chứng nhận.</dd></div>
+        <div class="property-row"><dt>Mục đích sử dụng</dt><dd><span class="pending">Chờ xác nhận</span></dd></div>
+        <div class="property-row"><dt>Thời hạn sử dụng</dt><dd><span class="pending">Chờ xác nhận</span></dd></div>
+        <div class="property-row"><dt>Nguồn gốc sử dụng</dt><dd><span class="pending">Chờ xác nhận</span></dd></div>
+        <div class="property-row"><dt>Kích thước cạnh</dt><dd><span class="pending">Chờ bản vẽ hoặc sơ đồ thửa đất</span></dd></div>
+      </dl>
+      <div class="document-grid">
+        <div class="document"><div><strong>Ảnh mặt trước giấy chứng nhận</strong>Đặt file tại <code>media/so-do-mat-truoc.jpg</code></div></div>
+        <div class="document"><div><strong>Ảnh mặt sau giấy chứng nhận</strong>Đặt file tại <code>media/so-do-mat-sau.jpg</code></div></div>
+        <div class="document"><div><strong>Sơ đồ thửa đất</strong>Đặt file tại <code>media/so-do-thua-dat.jpg</code></div></div>
+      </div>
+      <div class="notice">Nên che số giấy tờ cá nhân, mã định danh và thông tin nhạy cảm trước khi đưa ảnh sổ lên website.</div>
+    </section>
+
+    <section class="panel" id="panel-location">
+      <div class="section-heading">
+        <p class="eyebrow">Bản đồ</p>
+        <h2>Vị trí khu vực Thạnh Lộc</h2>
+        <p>Bản đồ hiện đang hiển thị khu vực tổng quan. Hãy thay bằng tọa độ chính xác của tài sản sau khi xác nhận.</p>
+      </div>
+      <iframe
+        class="map-frame"
+        title="Bản đồ khu vực Thạnh Lộc, Quận 12"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Th%E1%BA%A1nh%20L%E1%BB%99c%2C%20Qu%E1%BA%ADn%2012%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh&output=embed">
+      </iframe>
+      <div class="notice">Không nên công khai tọa độ chính xác nếu đây là hồ sơ riêng tư chưa được chủ tài sản cho phép.</div>
+    </section>
+
+    <section class="panel" id="panel-video">
+      <div class="section-heading">
+        <p class="eyebrow">Khảo sát thực địa</p>
+        <h2>Video thực tế thửa đất</h2>
+        <p>Nên quay liên tục từ đường lớn vào tài sản, toàn bộ ranh đất và hạ tầng xung quanh.</p>
+      </div>
+      <div class="video-placeholder">
+        <div>
+          <h3>Chưa có video thực tế</h3>
+          <p>Thay khối này bằng video YouTube hoặc file MP4 sau khi hoàn tất khảo sát.</p>
+          <p style="margin-top: 12px;"><code>media/video-thuc-te.mp4</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-amenities">
+      <div class="section-heading">
+        <p class="eyebrow">Tiện ích</p>
+        <h2>Những yếu tố nên khảo sát xung quanh</h2>
+        <p>Khoảng cách cụ thể cần được đo từ tọa độ chính xác của thửa đất.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><div class="amenity-icon">GD</div><h3>Giáo dục</h3><p>Trường học, cơ sở mầm non và trung tâm giáo dục trong khu vực.</p></article>
+        <article class="card"><div class="amenity-icon">TM</div><h3>Thương mại</h3><p>Chợ, cửa hàng tiện lợi, dịch vụ thiết yếu và khu mua sắm.</p></article>
+        <article class="card"><div class="amenity-icon">YT</div><h3>Y tế</h3><p>Phòng khám, nhà thuốc và khả năng tiếp cận cơ sở y tế.</p></article>
+        <article class="card"><div class="amenity-icon">GT</div><h3>Giao thông</h3><p>Đường tiếp cận, lưu lượng xe và thời gian di chuyển giờ cao điểm.</p></article>
+        <article class="card"><div class="amenity-icon">DC</div><h3>Dân cư</h3><p>Mật độ dân cư, an ninh, môi trường sống và hoạt động kinh doanh.</p></article>
+        <article class="card"><div class="amenity-icon">HT</div><h3>Hạ tầng</h3><p>Điện, nước, internet, cao độ nền và khả năng thoát nước.</p></article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-legal">
+      <div class="section-heading">
+        <p class="eyebrow">Due diligence</p>
+        <h2>Danh mục kiểm tra pháp lý</h2>
+        <p>Đây là danh sách kiểm tra tham khảo, không thay thế ý kiến của cơ quan chức năng hoặc chuyên gia pháp lý.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Hồ sơ cần đối chiếu</h3>
+          <ul>
+            <li>Bản gốc giấy chứng nhận và thông tin người đứng tên.</li>
+            <li>Tình trạng thế chấp, ngăn chặn giao dịch hoặc tranh chấp.</li>
+            <li>Thông tin quy hoạch, lộ giới và mục đích sử dụng đất.</li>
+            <li>Thông báo thuế, phí và nghĩa vụ tài chính còn tồn tại.</li>
+            <li>Hiện trạng ranh giới so với sơ đồ trên giấy chứng nhận.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Tài liệu dự án</h3>
+          <ul>
+            <li><a href="./documents/">Mở thư mục tài liệu</a></li>
+            <li>Phiếu xác minh quy hoạch: chưa bổ sung.</li>
+            <li>Bản vẽ hiện trạng: chưa bổ sung.</li>
+            <li>Biên bản khảo sát thực địa: chưa bổ sung.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-investment">
+      <div class="section-heading">
+        <p class="eyebrow">Góc nhìn đầu tư</p>
+        <h2>Khung phân tích trước khi ra quyết định</h2>
+        <p>Chỉ hoàn thiện phân tích tài chính sau khi có giá bán, diện tích, pháp lý và chi phí dự kiến.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><h3>Giá trên m²</h3><p>So sánh với giao dịch thực tế cùng khu vực, cùng loại đường và cùng tình trạng pháp lý.</p></article>
+        <article class="card"><h3>Chi phí toàn phần</h3><p>Bao gồm giá mua, thuế phí, san lấp, xây dựng, vốn vay và chi phí cơ hội.</p></article>
+        <article class="card"><h3>Kịch bản thoát vốn</h3><p>Xác định trước đối tượng mua lại, thời gian nắm giữ và mức chiết khấu khi cần thanh khoản.</p></article>
+      </div>
+      <div class="notice">Không xem nội dung trang này là cam kết lợi nhuận hoặc tư vấn đầu tư. Nhà đầu tư tự thẩm định trước giao dịch.</div>
+    </section>
+
+    <section class="panel" id="panel-gallery">
+      <div class="section-heading">
+        <p class="eyebrow">Hình ảnh</p>
+        <h2>Thư viện khảo sát thực tế</h2>
+        <p>Nên bổ sung ảnh mặt tiền, đường vào, ranh đất, hạ tầng và khu dân cư ở nhiều thời điểm.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><strong>Ảnh mặt tiền</strong><span>Chưa bổ sung</span></div>
+        <div class="gallery-item"><strong>Ảnh đường vào</strong><span>Chưa bổ sung</span></div>
+        <div class="gallery-item"><strong>Ảnh toàn cảnh</strong><span>Chưa bổ sung</span></div>
+        <div class="gallery-item"><strong>Ảnh ranh trái</strong><span>Chưa bổ sung</span></div>
+        <div class="gallery-item"><strong>Ảnh ranh phải</strong><span>Chưa bổ sung</span></div>
+        <div class="gallery-item"><strong>Ảnh khu dân cư</strong><span>Chưa bổ sung</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hồ sơ TL15C Thạnh Lộc · Thông tin nội bộ dành cho nhà đầu tư được cấp quyền truy cập
+  </footer>
+
+  <script>
+    const credentials = {
+      username: "nhadautu",
+      password: "Thanhcong"
+    };
+
+    const loginGate = document.getElementById("loginGate");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    function unlockPage() {
+      loginGate.classList.add("hidden");
+      document.body.classList.remove("locked");
+      sessionStorage.setItem("tl15c_authenticated", "true");
+    }
+
+    if (sessionStorage.getItem("tl15c_authenticated") === "true") {
+      unlockPage();
+    }
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (username === credentials.username && password === credentials.password) {
+        loginError.textContent = "";
+        unlockPage();
+        return;
+      }
+
+      loginError.textContent = "Tên đăng nhập hoặc mật khẩu không đúng.";
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.classList.toggle("active", tab.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(function (panel) {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+      window.scrollTo({ top: document.querySelector(".nav-shell").offsetTop, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

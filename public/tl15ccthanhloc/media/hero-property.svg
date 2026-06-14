@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Minh hoa khu dat Thanh Loc">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8d4e8"/>
+      <stop offset="1" stop-color="#edf2e5"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#78965e"/>
+      <stop offset="1" stop-color="#415d35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <path d="M0 520 250 430 510 500 790 390 1050 475 1310 410 1600 510V900H0Z" fill="url(#land)"/>
+  <path d="M0 760 370 610 650 670 990 555 1600 720V900H0Z" fill="#a9b98c" opacity=".75"/>
+  <path d="M800 900 1030 520 1180 560 1010 900Z" fill="#d9d4c5"/>
+  <g fill="#f2eee2" stroke="#6c7b72" stroke-width="5">
+    <path d="m220 575 150-95 150 95v165H220Z"/>
+    <path d="m1120 510 130-80 130 80v150h-260Z"/>
+  </g>
+  <g fill="#0f3661">
+    <rect x="275" y="625" width="62" height="115" rx="4"/>
+    <rect x="395" y="615" width="70" height="65" rx="4"/>
+    <rect x="1165" y="550" width="60" height="110" rx="4"/>
+    <rect x="1270" y="545" width="65" height="62" rx="4"/>
+  </g>
+  <g fill="#315c34">
+    <circle cx="90" cy="570" r="70"/>
+    <circle cx="650" cy="520" r="82"/>
+    <circle cx="1480" cy="550" r="92"/>
+  </g>
+</svg>

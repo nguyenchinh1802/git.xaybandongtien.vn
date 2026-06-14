@@ -1,64 +1,788 @@
-<!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kho file cong khai cua Xay Ban Dong Tien">
-  <title>Kho file | Xay Ban Dong Tien</title>
-  <link rel="stylesheet" href="/assets/style.css">
+<!DOCTYPE html>
+<!-- saved from url=(0035)https://cashflow.xaybandongtien.vn/ -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu Tác giả &amp; Game Cashflow Real Plus</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./index_files/css2" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0F3661;
+            --primary-light: #1E4E7F;
+            --accent: #B88E3E;
+            --accent-light: #CBB079;
+            --bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --emerald: #10B981;
+            --rose: #F43F5E;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #E2EAF4 0%, #F1E9DA 100%);
+            padding: 4rem 2rem 3rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        /* Profile Image */
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 30px -10px rgba(15, 54, 97, 0.15);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-color: #E2E8F0;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-placeholder-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 1rem;
+            position: absolute;
+        }
+
+        .profile-info {
+            text-align: center;
+            margin-top: 1.25rem;
+        }
+
+        .profile-info h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .profile-info p {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+            font-weight: 600;
+        }
+
+        /* Hero Text */
+        .hero-text h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .meta-tag {
+            background: rgba(15, 54, 97, 0.06);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(15, 54, 97, 0.1);
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -4px rgba(15, 54, 97, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(15, 54, 97, 0.04);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Tabs */
+        .nav-container {
+            max-width: 1100px;
+            margin: -1.5rem auto 2rem;
+            position: relative;
+            z-index: 10;
+            padding: 0 1rem;
+        }
+
+        .tabs-header {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .tab-trigger {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab-trigger.active {
+            background: rgba(15, 54, 97, 0.05);
+            color: var(--primary);
+        }
+
+        .tab-trigger:hover:not(.active) {
+            color: var(--primary-light);
+            background: rgba(15, 54, 97, 0.015);
+        }
+
+        /* Main Container */
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Biography Styles */
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .bio-main {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .bio-para {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: #334155;
+            text-align: justify;
+        }
+
+        .bio-para strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .quote-box {
+            background: linear-gradient(90deg, rgba(184, 142, 62, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem 1.75rem;
+            margin: 2rem 0;
+            border-radius: 0 16px 16px 0;
+            font-style: italic;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .bio-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-card h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid rgba(15, 54, 97, 0.1);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 15px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: var(--border);
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .timeline-text {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Rules Styles */
+        .rules-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .rule-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.25rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .rule-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(15, 54, 97, 0.05);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .rule-card.accent-rule .rule-icon {
+            background: rgba(184, 142, 62, 0.08);
+            color: var(--accent);
+        }
+
+        .rule-card.success-rule .rule-icon {
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--emerald);
+        }
+
+        .rule-card h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .rule-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .rules-footer {
+            background: linear-gradient(135deg, rgba(15, 54, 97, 0.02) 0%, rgba(184, 142, 62, 0.02) 100%);
+            border: 1px dashed var(--accent);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .rules-footer strong {
+            color: var(--primary);
+        }
+
+        /* FAQ Styles */
+        .faq-container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+        }
+
+        .faq-item:first-child {
+            padding-top: 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 0;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding-top 0.3s ease;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            padding-right: 1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            .profile-card {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .hero-meta {
+                justify-content: center;
+            }
+            .cta-group {
+                justify-content: center;
+            }
+            .bio-grid {
+                grid-template-columns: 1fr;
+            }
+            .rules-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/">XAY BAN DONG TIEN</a>
-    <a class="button button-secondary" href="/files/">Xem tat ca file</a>
-  </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">GIT.XAYBANDONGTIEN.VN</p>
-      <h1>Kho file cong khai</h1>
-      <p class="lead">
-        Noi luu tru cac ban phat hanh, tai lieu va tep tai xuong chinh thuc cua
-        he sinh thai Xay Ban Dong Tien.
-      </p>
-      <a class="button" href="/files/">Mo danh sach file</a>
-    </section>
+    <!-- HERO HEADER -->
+    <header class="hero">
+        <div class="hero-container">
+            <!-- Left Profile Card -->
+            <div class="profile-card">
+                <div class="image-placeholder">
+                    <!-- Spot for image -->
+                    <img src="./index_files/author_photo.jpg" alt="Hình ảnh tác giả Nguyễn Minh Chính">
+                </div>
+                <div class="profile-info">
+                    <h3>Nguyễn Minh Chính</h3>
+                    <p>Founder &amp; Real Estate Investor</p>
+                </div>
+            </div>
 
-    <section class="content">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">TAI XUONG</p>
-          <h2>File noi bat</h2>
+            <!-- Right Hero Description -->
+            <div class="hero-text">
+                <div class="hero-meta">
+                    <span class="meta-tag">Bất Động Sản</span>
+                    <span class="meta-tag">Công Nghệ &amp; AI</span>
+                    <span class="meta-tag">Quỹ Đầu Tư</span>
+                </div>
+                <h1>Chào bạn, tôi là Nguyễn Minh Chính.</h1>
+                <h2>Bất động sản × Công nghệ &amp; AI - Mở lối tư duy tài chính thực tế</h2>
+                
+                <div class="cta-group">
+                    <a href="https://cashflow.xaybandongtien.vn/CV_Nguyen_Minh_Chinh.pdf" download="" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Tải CV Đầy Đủ
+                    </a>
+                    <button class="btn btn-outline" onclick="switchTab(&#39;rules&#39;)">
+                        Xem Luật Chơi
+                    </button>
+                </div>
+            </div>
         </div>
-        <a href="/files/">Xem tat ca</a>
-      </div>
+    </header>
 
-      <div class="file-grid">
-        <article class="file-card">
-          <div class="file-icon">APK</div>
-          <div>
-            <h3>Cashflow Real Plus</h3>
-            <p>Ban cai dat Android moi nhat.</p>
-          </div>
-          <a class="button button-small" href="/files/CashflowRealPlus.apk">Tai file</a>
-        </article>
+    <!-- NAVIGATION TABS -->
+    <div class="nav-container">
+        <div class="tabs-header">
+            <button class="tab-trigger active" id="tab-btn-author" onclick="switchTab(&#39;author&#39;)">
+                👤 Tác Giả
+            </button>
+            <button class="tab-trigger" id="tab-btn-rules" onclick="switchTab(&#39;rules&#39;)">
+                📖 Luật Chơi
+            </button>
+            <button class="tab-trigger" id="tab-btn-faq" onclick="switchTab(&#39;faq&#39;)">
+                ❓ Hỏi Đáp FAQs
+            </button>
+        </div>
+    </div>
 
-        <article class="file-card">
-          <div class="file-icon">DOC</div>
-          <div>
-            <h3>Tai lieu du an</h3>
-            <p>Cac tai lieu cong khai va huong dan su dung.</p>
-          </div>
-          <a class="button button-small button-secondary" href="/files/">Mo thu muc</a>
-        </article>
-      </div>
-    </section>
-  </main>
+    <!-- MAIN BODY -->
+    <main class="main-content">
+        
+        <!-- PANEL 1: ABOUT AUTHOR -->
+        <section class="tab-panel active" id="panel-author">
+            <div class="bio-grid">
+                <div class="bio-main">
+                    <p class="bio-para">Xuất phát điểm là một chàng trai mê vẽ, từng học vẽ chuyên sâu để thi kiến trúc, rồi rẽ ngang sang lớp Kỹ sư Tài năng Đại học Bách Khoa Hà Nội và nhận học bổng du học ngành Công nghệ Thông tin tại Saint Petersburg, Liên bang Nga. Nhưng cuối cùng, cuộc đời lại đưa tôi quay về đúng niềm đam mê lớn nhất theo cách của riêng mình: không vẽ trên giấy, mà kiến tạo nên những tài sản thật, những ngôi nhà thật để đồng vốn sinh sôi.</p>
+                    
+                    <p class="bio-para">Gần 20 năm khởi nghiệp và hơn 10 năm lăn lộn thực chiến trong ngành bất động sản, tôi đã trực tiếp tham gia đầu tư trên <strong>350 thửa đất</strong>, xây – sửa – bán gần <strong>40 căn nhà</strong>, và điều hành hệ sinh thái <strong>Realplus Group</strong>. Từ năm 2022 đến nay, trên cương vị Giám đốc Quỹ đầu tư khởi nghiệp sáng tạo Real Capital và Ủy viên BCH Hiệp hội M&amp;A Việt Nam (VMAA), tôi may mắn có cơ hội quản trị những dòng vốn lớn có tổ chức, thẩm định rủi ro và minh bạch hóa dòng tiền. Tôi cũng từng nếm trải bài toán dòng tiền quy mô lớn khi điều hành hãng taxi công nghệ APK với hàng nghìn xe, hay khi vận hành thương hiệu bán lẻ online Sstore.</p>
+                    
+                    <div class="quote-box">
+                        "Điều làm nên sự khác biệt của tôi chính là **năng lực kép: Bất động sản × Công nghệ &amp; AI**. Nền tảng kỹ sư CNTT giúp tôi làm chủ các công cụ AI để phân tích dữ liệu thị trường cực nhanh. Trong khi đó, con mắt kiến trúc sư kết hợp tư duy quỹ giúp tôi nhìn thấu giá trị dòng tiền của bất động sản trước khi nó kịp thành tiền."
+                    </div>
 
-  <footer>
-    <span>&copy; 2026 Xay Ban Dong Tien</span>
-    <span>Chi tai file tu nguon chinh thuc.</span>
-  </footer>
-</body>
-</html>
+                    <p class="bio-para">Suốt những năm tháng đi cùng các nhà đầu tư cá nhân, tôi luôn chọn triết lý: <strong>Làm thật hơn nói hay, minh bạch hơn hứa hẹn</strong>. Tôi nhận ra một thực tế đáng buồn: rất nhiều người ngoài kia muốn đầu tư nghiêm túc nhưng lại thiếu công cụ, sợ rủi ro, hoặc thấy những con số tài chính, những bảng cân đối dòng tiền quá khô khan và hóc búa.</p>
 
+                    <p class="bio-para">Chính nỗi trăn trở đó đã thúc đẩy tôi đặt bút viết nên <strong>Game Cash Flow Real Plus phiên bản tiếng Việt</strong>.</p>
+
+                    <p class="bio-para">Tôi muốn mang toàn bộ kinh nghiệm xương máu từ 350+ thửa đất, câu chuyện vận hành CHDV dòng tiền, cho đến tư duy phân tích hệ thống của một kỹ sư CNTT vào trong trò chơi này. Mong muốn lớn nhất của tôi khi tạo ra tựa game này là biến những bài học tài chính phức tạp thành một trải nghiệm thú vị, trực quan và đầy cảm hứng. Tôi muốn mọi người – từ những người mới bắt đầu đến những ai muốn tối ưu dòng vốn – có thể học cách đọc vị thị trường, quản trị dòng tiền và làm chủ tư duy đầu tư một cách tự nhiên nhất thông qua các trò chơi.</p>
+
+                    <p class="bio-para">Đây không phải là một dự án bộc phát, mà chính là cách tôi đang làm đều đặn mỗi ngày: chia sẻ kinh nghiệm thật, trao đi công cụ công nghệ mới nhất để đồng hành cùng mọi người kiến tạo nên những giá trị an toàn và tăng trưởng. Thay vì những lý thuyết suông, tôi hy vọng <em>Cash Flow Real Plus</em> sẽ là một "sa bàn thực chiến" sinh động, nơi bất kỳ ai cũng có thể rèn luyện tư duy tài chính, để khi bước ra đời thực, đồng vốn của họ sẽ vừa an toàn, vừa sinh sôi bền vững.</p>
+                </div>
+
+                <div class="bio-sidebar">
+                    <!-- Numbers card -->
+                    <div class="sidebar-card">
+                        <h4>📊 Con Số Thực Chiến</h4>
+                        <div class="timeline-item">
+                            <div class="timeline-year">350+ Thửa Đất</div>
+                            <div class="timeline-text">Đầu tư và giao dịch thực tế trên thị trường.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">40+ Ngôi Nhà</div>
+                            <div class="timeline-text">Trực tiếp thực thi dự án xây, sửa, bán nhà.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">20+ Năm</div>
+                            <div class="timeline-text">Khởi nghiệp, quản trị doanh nghiệp và quỹ đầu tư dòng tiền.</div>
+                        </div>
+                    </div>
+
+                    <!-- Roles card -->
+                    <div class="sidebar-card">
+                        <h4>💼 Vai Trò Xã Hội</h4>
+                        <ul style="list-style-type: none; font-size: 0.9rem; color: var(--text-muted); display:flex; flex-direction:column; gap: 0.75rem;">
+                            <li>• <strong>Giám đốc Quỹ</strong> Real Capital</li>
+                            <li>• <strong>Ủy viên BCH</strong> Hiệp hội M&amp;A Việt Nam (VMAA)</li>
+                            <li>• <strong>CEO</strong> Realplus Group</li>
+                            <li>• <strong>Bản địa Việt Hóa</strong> Cashflow</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 2: GAME RULES -->
+        <section class="tab-panel" id="panel-rules">
+            <div class="rules-container">
+                <!-- Rule 1 -->
+                <div class="rule-card">
+                    <div class="rule-icon">🐁</div>
+                    <h3>1. Vòng Lặp Rat Race</h3>
+                    <p>Mô phỏng vòng lặp "làm công ăn lương - chi tiêu sinh hoạt". Mục tiêu hàng đầu của người chơi ở vòng này là tích lũy, mua tài sản sinh lời để tạo dựng <strong>dòng tiền thụ động lớn hơn tổng chi phí sinh hoạt hàng tháng</strong>. Khi đạt mốc này, bạn sẽ trốn thoát thành công khỏi Rat Race.</p>
+                </div>
+                <!-- Rule 2 -->
+                <div class="rule-card accent-rule">
+                    <div class="rule-icon">🦁</div>
+                    <h3>2. Đường Đua Fast Track</h3>
+                    <p>Được coi là "sân chơi của giới siêu giàu". Sau khi thoát khỏi Rat Race, bạn chuyển sang đường đua Fast Track. Mục tiêu tại đây là đầu tư kinh doanh hoặc địa ốc quy mô lớn để <strong>mua được ô Ước Mơ</strong> đã lựa chọn ban đầu, hoặc tích lũy thêm <strong>+300 triệu đồng dòng tiền thụ động</strong>.</p>
+                </div>
+                <!-- Rule 3 -->
+                <div class="rule-card success-rule">
+                    <div class="rule-icon">💰</div>
+                    <h3>3. Đòn Bẩy Tài Chính</h3>
+                    <p>Hệ thống luật vay vốn được điều chỉnh sát thực tế Việt Nam:
+                       <br>• <strong>Khóa vay sớm:</strong> Chỉ được phép vay ngân hàng kể từ vòng 21 trở đi.
+                       <br>• <strong>Hạn mức vay:</strong> Tối đa bằng 10 lần tổng thu nhập hàng tháng.
+                       <br>• <strong>Vay mua tài sản (Margin):</strong> Vay tối đa 60% trị giá tài sản (vốn tự có tối thiểu 40%). Phí phạt trả nợ gốc trước hạn là 3%.</p>
+                </div>
+            </div>
+
+            <div class="rules-footer">
+                <p><strong>Ghi chú bản quyền:</strong> Luật chơi gốc thuộc trò chơi Cashflow 101 của tỷ phú <strong>Robert Kiyosaki</strong>. Phiên bản <strong>Cashflow Real Plus</strong> được sửa đổi, Việt hoá và điều chỉnh công thức tài chính bởi <strong>Nguyễn Minh Chính (Real Capital)</strong> để phản ánh chân thực thị trường Việt Nam.</p>
+            </div>
+        </section>
+
+        <!-- PANEL 3: FAQs -->
+        <section class="tab-panel" id="panel-faq">
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">1. Cách tính tuổi của nhân vật hoạt động như thế nào?</button>
+                    <div class="faq-answer">
+                        Mỗi nghề nghiệp bắt đầu ở các độ tuổi khác nhau để phản ánh thời gian học tập ngoài đời thực (Ví dụ: Bác sĩ bắt đầu từ 32 tuổi, Kỹ sư từ 28 tuổi, Giáo viên từ 24 tuổi...). Mỗi khi quân cờ của bạn đi qua ô Ngày Lĩnh Lương (Payday) hoặc rơi vào ô Thất nghiệp (Downsized), nhân vật sẽ được tăng thêm 1 tháng tuổi.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">2. Xử lý như thế nào khi dòng tiền hoặc tiền mặt bị âm (nợ xấu)?</button>
+                    <div class="faq-answer">
+                        Khi rơi vào tình trạng âm tiền mặt: (1) Nếu đang ở vòng 21 trở đi, bạn có thể vay thêm ngân hàng (chịu lãi 2%/tháng, tối đa vay 10 lần thu nhập). Nếu trước vòng 21, nút vay bị khoá hoàn toàn. (2) Bạn phải bán thanh lý bớt cổ phiếu (chấp nhận chiết khấu 50% so với giá thị trường) hoặc thanh lý BĐS/Doanh nghiệp (chiết khấu 20%) để thu về tiền mặt. (3) Nếu không còn tài sản thanh lý mà vẫn âm tiền, bạn sẽ bị tuyên bố phá sản.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">3. Có giới hạn số con nuôi trong game không?</button>
+                    <div class="faq-answer">
+                        Hệ thống quy định bạn chỉ nuôi tối đa 4 đứa con (phát sinh chi phí sinh hoạt cộng dồn). Từ đứa con thứ 5 trở đi, sự kiện sẽ đổi thành chi phí y tế/học tập đột xuất cho con, bạn sẽ bị trừ ngay một khoản tiền mặt bằng đúng chi phí nuôi 1 tháng của con mà không bị tăng chi phí cố định hàng tháng nữa.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">4. Cách tính dòng tiền và vốn ban đầu khi thoát lên Fast Track?</button>
+                    <div class="faq-answer">
+                        Khi bước lên đường đua Fast Track: (1) Dòng tiền ban đầu = [Tổng thu nhập cũ - Chi phí cũ] nhân với hệ số dòng tiền (quy đổi 100 lần). (2) Vốn mặt ban đầu = Dòng tiền khởi động vừa tính nhân với hệ số đòn bẩy (100 lần). (3) Toàn bộ tài sản nhỏ lẻ ở vòng Rat Race cũ sẽ tự động được thanh lý và quy đổi gộp chung thành một tài sản mang tên "Vốn Hạt Giống".
+                    </div>
+                </div>
+
+                <div class="faq-item active">
+                    <button class="faq-question" onclick="toggleFaq(this)">5. Quy tắc trả nợ ngân hàng trước hạn hoạt động ra sao?</button>
+                    <div class="faq-answer">
+                        Người chơi có thể thanh toán một phần hoặc toàn bộ số nợ ngân hàng bất cứ lúc nào trong lượt của mình để giảm gánh nặng lãi suất. Hệ thống áp dụng mức phí phạt trả nợ trước hạn là 3% tính trên số tiền gốc bạn trả trước. Khi nợ gốc giảm, chi phí lãi vay giảm theo, giúp dòng tiền ròng hàng tháng của bạn tăng lên tương ứng.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JS Scripts for Interactivity -->
+    <script>
+        function switchTab(tabName) {
+            // Remove active class from all tabs and panels
+            document.querySelectorAll('.tab-trigger').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Add active class to corresponding elements
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            const activePanel = document.getElementById('panel-' + tabName);
+            
+            if (activeBtn && activePanel) {
+                activeBtn.classList.add('active');
+                activePanel.classList.add('active');
+            }
+        }
+
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+            });
+
+            // If it wasn't active, open it
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+    </script>
+
+
+</body></html>
